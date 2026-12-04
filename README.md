@@ -18,7 +18,8 @@ does not solve initial setup or authentication.
 
 ## Try the hardware before building
 
-An official, unmodified `GP2040-CE_0.7.12_Pico.uf2` is downloaded into `artifacts/`.
+Download the official, unmodified `GP2040-CE_0.7.12_Pico.uf2` from the
+[GP2040-CE v0.7.12 release](https://github.com/OpenStickCommunity/GP2040-CE/releases/tag/v0.7.12).
 It has physical button support, **not the UART bridge** below.
 
 1. Disconnect the Pico from the PS4. Hold BOOTSEL while plugging it into the PC,
@@ -76,8 +77,11 @@ button wiring alone does not resolve that compatibility limitation.
 
 ## Diagnostic LED build
 
-Use the latest image, **`artifacts/picoDS4-crashfix.uf2`**. The earlier
-`picoDS4-diagnostic.uf2` has LED feedback but lacks the USB request fixes below.
+Download **`picoDS4-crashfix.uf2`** from this repository's
+[Releases page](https://github.com/NotLatif/PicoUnoDS4/releases/latest) and flash
+it the same way as above. It includes the UART bridge, the LED feedback below,
+and the USB request fixes. Building it yourself produces the same features (see
+[Build the custom Pico UART firmware](#build-the-custom-pico-uart-firmware)).
 The latest image uses the original
 Pico's onboard green LED (GP25). Button
 indications take priority over the idle USB indication:
@@ -324,20 +328,20 @@ implemented by the PC UI.
 
 ## Verification status and references
 
-The custom `artifacts/GP2040-CE_0.7.12_PicoPC.uf2` was successfully compiled,
+An earlier custom build (`GP2040-CE_0.7.12_PicoPC.uf2`, not published) was successfully compiled,
 checked for valid RP2040 UF2 family/address fields, and flashed onto the connected
 Pico. After reboot, this Linux PC enumerated it as **GP2040-CE (PS4)** with USB
 VID/PID `1532:0401` and joystick handler `js0`. The desktop UI initialized
-successfully. `artifacts/build-info.json` records the firmware checksum.
+successfully.
 
-The newer **`artifacts/picoDS4-crashfix.uf2`** was also built, validated and
+The published **`picoDS4-crashfix.uf2`** was also built, validated and
 flashed. On the actual Pico, `scripts/check_usb.py` verified the 48-byte controller
 definition, short and oversized GET_REPORT requests, reset without an auth
 provider, and continued responsiveness after a CRC-valid authentication challenge.
 Before this update, Linux also captured real PS-button down/up events while GP20
 was grounded and released. These checks verify the local input and USB request
-paths; a PS4 console retest is still required. The updated image's checksum and
-verification results are in `artifacts/crashfix-build-info.json`.
+paths; a PS4 console retest is still required. The image's SHA-256 checksum is
+listed on the release page.
 
 The user subsequently identified the PC-versus-PS4 LED difference as a **cable
 problem**: using the same working cable as the PC restored a PS-button input on
