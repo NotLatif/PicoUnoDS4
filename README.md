@@ -159,6 +159,8 @@ allow two seconds for its bootloader.
 
 The classic Uno/Nano outputs 5 V logic, which must be reduced for the Pico:
 
+![Wiring: Uno D8 through a 1 kΩ / 2 kΩ divider to Pico GP1 (pin 2), Uno GND to Pico GND (pin 3) via the breadboard ground rail](docs/wiring.svg)
+
 ```text
 PC USB ── Arduino
             D8 ── R1 = 1 kΩ ──┬── Pico GP1 / physical pin 2 (UART RX)
